@@ -1,0 +1,1373 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   ECE FUTURISTIC LABORATORY — INTEGRATED BACKGROUND SYSTEM
+   ============================================================ */
+
+:root {
+  --ece-bg-0: #020611;
+  --ece-bg-1: #030b16;
+  --ece-bg-2: #061222;
+  --cyan: #00e5ff;
+  --cyan-dim: rgba(0, 229, 255, 0.25);
+  --blue: #0066ff;
+  --blue-mid: #008cff;
+  --violet: #7c3aed;
+  --muted: #8fa6bc;
+  --white: #f8fafc;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: var(--ece-bg-0);
+  overflow-x: hidden;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* ============================================================
+   DEPTH LAYER 0 — Deep-space radial illumination
+   ============================================================ */
+.ece-radial-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 48%, rgba(0, 140, 255, 0.12), transparent 62%),
+    radial-gradient(circle 38vmin at 16% 80%, rgba(0, 229, 255, 0.09), transparent 65%),
+    radial-gradient(circle 42vmin at 84% 18%, rgba(124, 58, 237, 0.05), transparent 65%),
+    radial-gradient(circle 48vmin at 72% 82%, rgba(0, 102, 255, 0.06), transparent 70%),
+    radial-gradient(circle 30vmin at 50% 50%, rgba(0, 229, 255, 0.06), transparent 70%),
+    linear-gradient(180deg, #020611 0%, #030b16 50%, #020611 100%);
+}
+
+.ece-radial-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 38% 28% at 50% 50%, rgba(0, 229, 255, 0.06), transparent 70%);
+  animation: glow-breathe 10s ease-in-out infinite;
+}
+
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ============================================================
+   DEPTH LAYER 1 (background) — Engineering grid
+   ============================================================ */
+.ece-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 217, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, black 25%, transparent 88%);
+          mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, black 25%, transparent 88%);
+}
+
+.ece-grid-fine {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 140, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 140, 255, 0.03) 1px, transparent 1px);
+  background-size: 14px 14px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black 15%, transparent 82%);
+          mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, black 15%, transparent 82%);
+}
+
+/* ============================================================
+   DEPTH LAYER 2 (midground) — PCB + waveforms + RF
+   ============================================================ */
+.ece-mid {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+.ece-center-circuit {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  inset: auto !important;
+  top: 48% !important;
+  left: 50% !important;
+  width: min(900px, 100vw);
+  height: min(560px, 70vh);
+  transform: translate(-50%, -50%);
+  opacity: 0.86;
+}
+.center-route {
+  fill: none;
+  stroke: rgba(0, 229, 255, 0.42);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.center-route-cross {
+  stroke: rgba(170, 110, 255, 0.24);
+  stroke-dasharray: 3 7;
+}
+.center-pulse {
+  fill: #00e5ff;
+  offset-distance: 0%;
+  animation: center-pulse-flow 4.8s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.9));
+}
+@keyframes center-pulse-flow {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.9; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+.center-node {
+  fill: rgba(0, 229, 255, 0.55);
+  filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.9));
+  animation: center-node-breathe 3s ease-in-out infinite;
+}
+.center-node-ring {
+  fill: none;
+  stroke: rgba(0, 229, 255, 0.25);
+  stroke-width: 1;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: center-ring-expand 3.6s ease-out infinite;
+}
+.center-node-ring:nth-of-type(2) { animation-delay: 1.2s; }
+@keyframes center-node-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+@keyframes center-ring-expand {
+  0% { opacity: 0.55; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+
+/* Keep the technical backdrop independent from cursor movement. */
+.ece-static .ece-parallax-layer {
+  transform: none !important;
+}
+
+/* PCB traces */
+.pcb-trace {
+  fill: none;
+  stroke: rgba(0, 217, 255, 0.22);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pcb-trace-mid {
+  stroke: rgba(0, 140, 255, 0.3);
+}
+.pcb-trace-bright {
+  stroke: rgba(0, 229, 255, 0.48);
+}
+
+.circuit-architecture {
+  opacity: 1;
+}
+.circuit-trace {
+  fill: none;
+  stroke: rgba(0, 229, 255, 0.62);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.circuit-trace-accent {
+  fill: none;
+  stroke: rgba(255, 209, 102, 0.72);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.circuit-chip {
+  fill: rgba(3, 14, 28, 0.94);
+  stroke: rgba(0, 229, 255, 0.78);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 14px rgba(0, 140, 255, 0.3));
+}
+.circuit-pin {
+  fill: rgba(0, 229, 255, 0.9);
+}
+.circuit-chip-detail {
+  fill: none;
+  stroke: rgba(0, 140, 255, 0.55);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+.circuit-label {
+  fill: rgba(180, 250, 255, 0.9);
+  font-family: "Space Grotesk", monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+.circuit-label-dim {
+  fill: rgba(0, 229, 255, 0.45);
+  font-size: 7px;
+  font-weight: 400;
+}
+.circuit-via {
+  fill: #00e5ff;
+  stroke: rgba(0, 229, 255, 0.3);
+  stroke-width: 5;
+  filter: drop-shadow(0 0 7px rgba(0, 229, 255, 0.85));
+}
+
+.electron-rail {
+  fill: none;
+  stroke: rgba(255, 196, 92, 0.22);
+  stroke-width: 1;
+  stroke-dasharray: 3 8;
+}
+.electron {
+  fill: #ffd166;
+  filter: drop-shadow(0 0 5px rgba(255, 209, 102, 0.95));
+  offset-distance: 0%;
+  animation: electron-flow 5s linear infinite;
+}
+@keyframes electron-flow {
+  0% { offset-distance: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+.ece-component {
+  fill: none;
+  stroke: rgba(255, 196, 92, 0.34);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ece-component text {
+  fill: rgba(255, 209, 102, 0.38);
+  stroke: none;
+  font-family: "Space Grotesk", monospace;
+  font-size: 6px;
+  letter-spacing: 1px;
+}
+
+.quantum-atom {
+  opacity: 0.72;
+}
+.orbit {
+  fill: none;
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.orbit-cyan { stroke: rgba(0, 229, 255, 0.34); }
+.orbit-violet { stroke: rgba(160, 110, 255, 0.28); }
+.orbit-blue { stroke: rgba(0, 140, 255, 0.3); }
+.orbit-spin {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.orbit-spin-a { animation: orbit-spin 7s linear infinite; }
+.orbit-spin-b { animation: orbit-spin 10s linear infinite reverse; }
+.orbit-spin-c { animation: orbit-spin 13s linear infinite; }
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+.orbit-electron {
+  fill: #b9fff8;
+  filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.95));
+}
+.orbit-electron-violet {
+  fill: #d2b5ff;
+  filter: drop-shadow(0 0 5px rgba(160, 110, 255, 0.9));
+}
+.orbit-electron-blue {
+  fill: #83c8ff;
+  filter: drop-shadow(0 0 5px rgba(0, 140, 255, 0.9));
+}
+.nucleus-halo {
+  fill: rgba(255, 90, 170, 0.08);
+  stroke: rgba(255, 90, 170, 0.2);
+  stroke-width: 1;
+}
+.proton { fill: #ff7aa8; filter: drop-shadow(0 0 4px rgba(255, 90, 170, 0.75)); }
+.neutron { fill: #9aaabd; filter: drop-shadow(0 0 3px rgba(154, 170, 189, 0.55)); }
+.quantum-label {
+  fill: rgba(208, 190, 255, 0.34);
+  font-family: "Space Grotesk", monospace;
+  font-size: 7px;
+  letter-spacing: 1.5px;
+}
+.field-lines {
+  fill: none;
+  stroke: rgba(170, 110, 255, 0.2);
+  stroke-width: 1;
+  stroke-dasharray: 4 7;
+  animation: field-breathe 8s ease-in-out infinite;
+}
+.field-node {
+  fill: #c9a8ff;
+  filter: drop-shadow(0 0 6px rgba(170, 110, 255, 0.9));
+}
+@keyframes field-breathe {
+  0%, 100% { opacity: 0.35; transform: scale(0.96); transform-origin: center; }
+  50% { opacity: 0.85; transform: scale(1.04); transform-origin: center; }
+}
+
+.pcb-via {
+  fill: rgba(2, 6, 17, 0.9);
+  stroke: rgba(0, 217, 255, 0.35);
+  stroke-width: 1;
+}
+.pcb-via-inner {
+  fill: rgba(0, 229, 255, 0.25);
+}
+
+/* IC / microchip */
+.ic-body {
+  fill: rgba(6, 18, 34, 0.8);
+  stroke: rgba(0, 217, 255, 0.4);
+  stroke-width: 1;
+}
+.ic-pin {
+  fill: rgba(0, 217, 255, 0.3);
+}
+.ic-label {
+  fill: rgba(0, 229, 255, 0.58);
+  font-family: "Space Grotesk", monospace;
+  font-size: 7px;
+  letter-spacing: 0.5px;
+}
+
+/* traveling signal dot */
+.signal-dot {
+  fill: var(--cyan);
+  filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.95));
+}
+.signal-dot-blue {
+  fill: #008cff;
+  filter: drop-shadow(0 0 5px rgba(0, 140, 255, 0.9));
+}
+
+@keyframes flow-a {
+  0% { offset-distance: 0%; opacity: 0; }
+  6% { opacity: 1; }
+  94% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes flow-b {
+  0% { offset-distance: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes flow-c {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* pulsing nodes */
+.node-pulse {
+  fill: rgba(0, 229, 255, 0.55);
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: node-pulse 3.5s ease-in-out infinite;
+}
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.3; r: 2.5; }
+  50% { opacity: 0.95; r: 4.5; }
+}
+
+.node-ring {
+  fill: none;
+  stroke: rgba(0, 229, 255, 0.35);
+  stroke-width: 1;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: node-ring 4s ease-out infinite;
+}
+@keyframes node-ring {
+  0% { opacity: 0.5; r: 3; }
+  100% { opacity: 0; r: 14; }
+}
+
+/* waveforms */
+.wave-line {
+  fill: none;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.wave-sine { stroke: rgba(0, 229, 255, 0.28); }
+.wave-square { stroke: rgba(0, 140, 255, 0.24); }
+.wave-comm { stroke: rgba(124, 58, 237, 0.20); }
+.wave-scope { stroke: rgba(0, 229, 255, 0.32); }
+.wave-sawtooth { stroke: rgba(124, 58, 237, 0.22); }
+
+@keyframes wave-pan {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-200px); }
+}
+.wave-pan { animation: wave-pan 16s linear infinite; }
+.wave-pan-slow { animation: wave-pan 28s linear infinite; }
+
+/* RF antenna */
+.rf-arc {
+  fill: none;
+  stroke: rgba(0, 229, 255, 0.3);
+  stroke-width: 1.2;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: rf-expand 5s ease-out infinite;
+}
+@keyframes rf-expand {
+  0% { opacity: 0; transform: scale(0.15); }
+  18% { opacity: 0.55; }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+/* ============================================================
+   DEPTH LAYER 3 (foreground) — Central electronic core
+   ============================================================ */
+.ece-core {
+  position: fixed;
+  z-index: 3;
+  pointer-events: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(680px, 92vw);
+  height: min(680px, 92vw);
+  opacity: 0.55;
+}
+
+.core-ring {
+  fill: none;
+  stroke: rgba(0, 229, 255, 0.16);
+  stroke-width: 1;
+}
+.core-ring-dashed {
+  stroke: rgba(0, 140, 255, 0.14);
+  stroke-dasharray: 4 8;
+}
+.core-rotate {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: core-spin 40s linear infinite;
+}
+.core-rotate-rev {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: core-spin 55s linear infinite reverse;
+}
+@keyframes core-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.core-marker {
+  fill: var(--cyan);
+  filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.8));
+}
+
+/* ============================================================
+   RADAR (bottom-right)
+   ============================================================ */
+.ece-radar {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.45;
+}
+.radar-ring { fill: none; stroke: rgba(0, 229, 255, 0.18); stroke-width: 1; }
+.radar-spoke { stroke: rgba(0, 217, 255, 0.12); stroke-width: 1; }
+.radar-sweep {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: radar-spin 7s linear infinite;
+}
+@keyframes radar-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.radar-blip {
+  fill: var(--cyan);
+  filter: drop-shadow(0 0 3px rgba(0, 229, 255, 0.8));
+  animation: blip-fade 6s ease-in-out infinite;
+}
+@keyframes blip-fade {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* ============================================================
+   DIGITAL DATA + TECHNICAL MICRO-LABELS
+   ============================================================ */
+.ece-data {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  font-family: "Space Grotesk", "Courier New", monospace;
+  font-size: 10px;
+  color: rgba(0, 229, 255, 0.16);
+  letter-spacing: 1.5px;
+  white-space: pre;
+  line-height: 1.8;
+  animation: data-drift 32s linear infinite;
+}
+@keyframes data-drift {
+  0% { transform: translateY(0); opacity: 0.14; }
+  50% { opacity: 0.24; }
+  100% { transform: translateY(-28px); opacity: 0.14; }
+}
+
+.tech-label {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  font-family: "Space Grotesk", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(0, 229, 255, 0.22);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tech-label::before {
+  content: "▸ ";
+  color: rgba(0, 229, 255, 0.15);
+}
+
+/* ============================================================
+   SCAN EFFECT
+   ============================================================ */
+.ece-scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 229, 255, 0.016) 0px,
+    rgba(0, 229, 255, 0.016) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: screen;
+}
+
+.ece-scan-sweep {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 120px;
+  z-index: 9;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(0, 229, 255, 0.035), transparent);
+  animation: scan-sweep 13s linear infinite;
+}
+@keyframes scan-sweep {
+  0% { top: -120px; }
+  100% { top: 100vh; }
+}
+
+/* ============================================================
+   AMBIENT SIGNAL PARTICLES
+   ============================================================ */
+.ece-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.comp-symbol {
+  animation: comp-breathe 5.5s ease-in-out infinite;
+}
+.comp-symbol:nth-of-type(3n) { animation-delay: 1.2s; }
+.comp-symbol:nth-of-type(3n + 1) { animation-delay: 2.4s; }
+@keyframes comp-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 4px rgba(0, 229, 255, 0.8);
+  animation: particle-float 18s linear infinite;
+  opacity: 0;
+}
+@keyframes particle-float {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translate(var(--px, 20px), var(--py, -40px)); opacity: 0; }
+}
+
+/* ============================================================
+   PREMIUM FORM DESIGN SYSTEM
+   ============================================================ */
+
+/* ---- Glass panel — fully transparent, lets background show through ---- */
+.premium-panel {
+  position: relative;
+  background: rgba(7, 21, 34, 0.78);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  box-shadow:
+    0 0 60px -20px rgba(0, 140, 255, 0.24),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+}
+.premium-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.5), transparent);
+}
+
+/* ---- Typography ---- */
+.premium-display {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.premium-eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.i2i-wordmark {
+  color: #b8f7ff;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  line-height: 1;
+  text-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+}
+.premium-body {
+  font-family: "Inter", sans-serif;
+  line-height: 1.6;
+}
+.premium-label {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+.premium-hint {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---- Input fields ---- */
+.pf-input-wrap {
+  position: relative;
+}
+.pf-input {
+  width: 100%;
+  background: #0c2033;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #f8fafc;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.pf-input.pl-11 {
+  padding-left: 48px;
+}
+.pf-input::placeholder {
+  color: #8497aa;
+}
+.pf-input:hover {
+  border-color: rgba(0, 229, 255, 0.45);
+  background: #102840;
+}
+.pf-input:focus {
+  outline: none;
+  border-color: rgba(0, 229, 255, 0.5);
+  background: rgba(0, 229, 255, 0.03);
+  box-shadow:
+    0 0 0 4px rgba(0, 229, 255, 0.08),
+    0 0 20px -4px rgba(0, 229, 255, 0.2);
+}
+.pf-input.pf-error {
+  border-color: rgba(244, 63, 94, 0.5);
+  background: rgba(244, 63, 94, 0.03);
+}
+.pf-input.pf-error:focus {
+  box-shadow:
+    0 0 0 4px rgba(244, 63, 94, 0.08),
+    0 0 20px -4px rgba(244, 63, 94, 0.2);
+}
+.pf-input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* floating label variant */
+.pf-float-label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(148, 163, 184, 0.5);
+  font-size: 15px;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+.pf-input:focus ~ .pf-float-label,
+.pf-input:not(:placeholder-shown) ~ .pf-float-label {
+  top: 0;
+  transform: translateY(-50%) scale(0.85);
+  color: rgba(0, 229, 255, 0.8);
+  background: #0a1628;
+  padding: 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* textarea */
+.pf-textarea {
+  resize: none;
+  min-height: 100px;
+}
+
+/* ---- Select / dropdown ---- */
+.pf-select {
+  width: 100%;
+  background: #0c2033;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #f8fafc;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  border-radius: 12px;
+  padding: 14px 40px 14px 16px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.pf-select:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+.pf-select:focus {
+  outline: none;
+  border-color: rgba(0, 229, 255, 0.5);
+  background: rgba(0, 229, 255, 0.03);
+  box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.08);
+}
+.pf-select option {
+  background: #0a1628;
+  color: #f8fafc;
+}
+.pf-select-arrow {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: rgba(148, 163, 184, 0.6);
+  transition: color 0.25s ease;
+}
+.pf-select-wrap:focus-within .pf-select-arrow {
+  color: rgba(0, 229, 255, 0.8);
+}
+
+/* ---- Radio buttons ---- */
+.pf-radio-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pf-radio-card {
+  position: relative;
+  flex: 1;
+  min-width: 120px;
+}
+.pf-radio-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.pf-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: rgba(255, 255, 255, 0.02);
+}
+.pf-radio-label:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+.pf-radio-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.25s ease;
+}
+.pf-radio-dot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #00e5ff;
+  transform: scale(0);
+  transition: transform 0.2s ease;
+}
+.pf-radio-input:checked + .pf-radio-label {
+  border-color: rgba(0, 229, 255, 0.4);
+  background: rgba(0, 229, 255, 0.06);
+  box-shadow: 0 0 16px -4px rgba(0, 229, 255, 0.2);
+}
+.pf-radio-input:checked + .pf-radio-label .pf-radio-dot {
+  border-color: #00e5ff;
+}
+.pf-radio-input:checked + .pf-radio-label .pf-radio-dot::after {
+  transform: scale(1);
+}
+.pf-radio-input:focus-visible + .pf-radio-label {
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
+}
+.pf-radio-input:disabled + .pf-radio-label {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---- Checkboxes ---- */
+.pf-check-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.pf-check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+.pf-check-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  position: relative;
+  transition: all 0.25s ease;
+  margin-top: 1px;
+}
+.pf-check-box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid #020611;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.2s ease;
+}
+.pf-check-input:checked + .pf-check-label .pf-check-box {
+  background: #00e5ff;
+  border-color: #00e5ff;
+  box-shadow: 0 0 12px -2px rgba(0, 229, 255, 0.4);
+}
+.pf-check-input:checked + .pf-check-label .pf-check-box::after {
+  transform: rotate(45deg) scale(1);
+}
+.pf-check-label:hover .pf-check-box {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.pf-check-input:focus-visible + .pf-check-label .pf-check-box {
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
+}
+
+/* ---- Toggle switch ---- */
+.pf-toggle-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.pf-toggle-track {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+.pf-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.pf-toggle-input:checked ~ .pf-toggle-track {
+  background: linear-gradient(135deg, #0066ff, #00e5ff);
+  border-color: rgba(0, 229, 255, 0.4);
+  box-shadow: 0 0 12px -2px rgba(0, 229, 255, 0.3);
+}
+.pf-toggle-input:checked ~ .pf-toggle-track .pf-toggle-thumb {
+  transform: translateX(20px);
+  background: #fff;
+}
+.pf-toggle-input:disabled ~ .pf-toggle-track {
+  opacity: 0.4;
+}
+
+/* ---- Date input ---- */
+.pf-date {
+  color-scheme: dark;
+}
+
+/* ---- File upload ---- */
+.pf-upload {
+  position: relative;
+  border: 1.5px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: rgba(255, 255, 255, 0.02);
+}
+.pf-upload:hover {
+  border-color: rgba(0, 229, 255, 0.3);
+  background: rgba(0, 229, 255, 0.03);
+}
+.pf-upload.pf-dragover {
+  border-color: rgba(0, 229, 255, 0.5);
+  background: rgba(0, 229, 255, 0.06);
+  box-shadow: 0 0 20px -4px rgba(0, 229, 255, 0.2);
+}
+.pf-upload input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ---- Search field ---- */
+.pf-search-wrap {
+  position: relative;
+}
+.pf-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(148, 163, 184, 0.5);
+  pointer-events: none;
+  transition: color 0.25s ease;
+}
+.pf-search-wrap:focus-within .pf-search-icon {
+  color: rgba(0, 229, 255, 0.8);
+}
+.pf-search {
+  padding-left: 42px;
+}
+
+/* ---- Buttons ---- */
+.pf-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0066ff 0%, #00e5ff 100%);
+  color: #020611;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-radius: 12px;
+  padding: 14px 24px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px -8px rgba(0, 140, 255, 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease, border-color 0.25s ease;
+}
+.pf-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: skewX(-20deg);
+  animation: btn-shine 6s ease-in-out infinite;
+}
+@keyframes btn-shine {
+  0%, 75%, 100% { left: -60%; }
+  85% { left: 120%; }
+}
+.pf-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  border-color: rgba(0, 229, 255, 0.6);
+  box-shadow: 0 12px 32px -8px rgba(0, 229, 255, 0.5);
+}
+.pf-btn-primary:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+.pf-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pf-btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.pf-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.pf-btn-secondary:active {
+  background: rgba(255, 255, 255, 0.02);
+}
+.pf-btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---- Progress indicator ---- */
+.pf-progress-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.pf-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0066ff, #00e5ff);
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+}
+
+.pf-step-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(148, 163, 184, 0.6);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+.pf-step-dot.pf-step-active {
+  background: linear-gradient(135deg, #0066ff, #00e5ff);
+  color: #020611;
+  border-color: transparent;
+  box-shadow: 0 0 16px -2px rgba(0, 229, 255, 0.4);
+}
+.pf-step-dot.pf-step-done {
+  background: rgba(0, 229, 255, 0.1);
+  border-color: rgba(0, 229, 255, 0.3);
+  color: #00e5ff;
+}
+.pf-step-connector {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.3s ease;
+}
+.pf-step-connector.pf-step-done {
+  background: rgba(0, 229, 255, 0.3);
+}
+
+/* ---- Error / validation text ---- */
+.pf-error-text {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  color: #f87171;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  animation: error-in 0.2s ease;
+}
+@keyframes error-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pf-success-text {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  color: #34d399;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---- Loading spinner ---- */
+.pf-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(2, 6, 17, 0.3);
+  border-top-color: #020611;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Success animation ---- */
+.pf-success-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.15), rgba(0, 102, 255, 0.1));
+  border: 2px solid rgba(0, 229, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: success-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes success-pop {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pf-success-check {
+  animation: check-draw 0.4s ease 0.2s both;
+}
+@keyframes check-draw {
+  from { stroke-dashoffset: 30; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---- Step transition ---- */
+.pf-step-content {
+  animation: step-in 0.35s ease;
+}
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Corner brackets ---- */
+.form-bracket {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(0, 229, 255, 0.35);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+.bracket-tl { top: -1px; left: -1px; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 24px; }
+.bracket-tr { top: -1px; right: -1px; border-top-width: 1.5px; border-right-width: 1.5px; border-top-right-radius: 24px; }
+.bracket-bl { bottom: -1px; left: -1px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 24px; }
+.bracket-br { bottom: -1px; right: -1px; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 24px; }
+
+/* ============================================================
+   CANVAS PARTICLE LAYER
+   ============================================================ */
+.ece-particle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ============================================================
+   PARALLAX DEPTH LAYERS
+   ============================================================ */
+.ece-parallax-layer {
+}
+
+/* cursor-reactive glow */
+.ece-cursor-glow {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.06) 0%, transparent 60%);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  mix-blend-mode: screen;
+}
+
+/* ---- Section divider ---- */
+.pf-section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.pf-section-divider::before,
+.pf-section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.15), transparent);
+}
+.pf-section-divider span {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(0, 229, 255, 0.5);
+}
+
+/* ---- Section title ---- */
+.pf-section-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: #e2e8f0;
+  margin-bottom: 4px;
+}
+.pf-section-subtitle {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  color: rgba(148, 163, 184, 0.7);
+  margin-bottom: 20px;
+}
+
+/* ---- Multi-select chips ---- */
+.pf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+.pf-chip:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+.pf-chip.pf-chip-selected {
+  border-color: rgba(0, 229, 255, 0.4);
+  background: rgba(0, 229, 255, 0.08);
+  color: #00e5ff;
+  box-shadow: 0 0 12px -3px rgba(0, 229, 255, 0.2);
+}
+
+/* ---- Transmission waveform (loading) ---- */
+.pf-waveform {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 24px;
+}
+.pf-waveform span {
+  display: block;
+  width: 3px;
+  border-radius: 999px;
+  background: #00e5ff;
+  animation: wave-bar 1s ease-in-out infinite;
+}
+@keyframes wave-bar {
+  0%, 100% { height: 4px; opacity: 0.4; }
+  50% { height: 20px; opacity: 1; }
+}
+
+/* ---- Error panel ---- */
+.pf-error-panel {
+  animation: error-shake 0.4s ease;
+}
+@keyframes error-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+/* ---- Signal trace animation (success) ---- */
+.pf-signal-trace {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: trace-draw 1.5s ease 0.3s forwards;
+}
+@keyframes trace-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .ece-grid-fine, .ece-radar, .ece-data, .tech-label { display: none; }
+  .ece-core { opacity: 0.35; }
+  .ece-rf { opacity: 0.4; }
+  .ece-cursor-glow { display: none; }
+}
+@media (max-width: 480px) {
+  .ece-rf { display: none; }
+  .ece-core { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
